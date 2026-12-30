@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>致理無骨鵝肉｜銅板價美味・線上點餐</title>
+  <style>
+    :root {
+      --primary: #b84a27;      /* 溫暖磚紅/焦糖色 */
+      --primary-dark: #8f361a;
+      --accent: #f4a261;       /* 金黃點綴 */
+      --bg: #fffaf5;           /* 米白底色 */
+      --card-bg: #ffffff;
+      --text: #2d241e;
+      --muted: #6e5f56;
+      --border: #eadcd2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* 導覽列 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 250, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .cart-btn {
+      background: var(--primary);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cart-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* 主視覺 Hero */
+    .hero {
+      background: linear-gradient(135deg, #3b2418 0%, #7c351e 100%);
+      color: #fff;
+      padding: 72px 20px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #2d241e;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      font-size: 1.05rem;
+      color: #f7ece4;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #2d241e;
+    }
+
+    .btn-primary:hover {
+      background: #e98d44;
+    }
+
+    .btn-outline {
+      border: 2px solid #fff;
+      color: #fff;
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* 通用區塊 */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-title h2 {
+      font-size: 1.85rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    /* 店家介紹卡片 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 8px;
+      color: var(--text);
+      font-size: 1.15rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* 銅板價吃飽飽專區 */
+    .budget-banner {
+      background: #fff3e6;
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .budget-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .budget-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .budget-item strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .budget-item span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .price-tag {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+
+    /* 菜單篩選與點餐區 */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 850px) {
+      .order-layout {
+        grid-template-columns: 1fr;
+      }
+      .nav-links a:not(.cart-btn) {
+        display: none;
+      }
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .menu-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fcebd9;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .menu-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .menu-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .menu-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .menu-price {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .add-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    /* 購物車側欄 */
+    .cart-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .cart-panel h3 {
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .cart-items {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin: 14px 0;
+      color: var(--primary);
+    }
+
+    .order-form input, .order-form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .submit-order-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-order-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .submit-order-btn:disabled {
+      background: #c9a99d;
+      cursor: not-allowed;
+    }
+
+    /* 地圖區塊 */
+    .map-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    @media (max-width: 768px) {
+      .map-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .map-info {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .map-iframe {
+      width: 100%;
+      height: 300px;
+      border: 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: #2d241e;
+      color: #d6ccc2;
+      font-size: 0.9rem;
+    }
+
+    /* 提示訊息 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #2d241e;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      display: none;
+      z-index: 999;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">無骨鵝肉・致理店</a>
+      <nav class="nav-links">
+        <a href="#about">店家介紹</a>
+        <a href="#budget">銅板價吃飽</a>
+        <a href="#menu">線上點餐</a>
+        <a href="#location">地圖導航</a>
+        <a href="#menu" class="cart-btn">🛒 購物車 (<span id="nav-cart-count">0</span>)</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主視覺 -->
+  <section class="hero">
+    <span class="hero-badge">📍 板橋致理科大後門對面・學生最愛</span>
+    <h1>大口吃肉不吐骨<br>致理科大旁・無骨鵝肉</h1>
+    <p>鮮嫩多汁的現切無骨鵝肉，搭配淋滿香醇鵝油的熱騰騰白飯，不用百元銅板價就能讓你吃得超滿足！</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">立即線上點餐</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=220新北市板橋區公館里漢生西路103號+無骨鵝肉" target="_blank" class="btn-outline">📍 開啟 Google 地圖導航</a>
+    </div>
+  </section>
+
+  <!-- 店家介紹與怎麼點 -->
+  <section id="about">
+    <div class="section-title">
+      <h2>為什麼大家都在吃這家？怎麼點最內行？</h2>
+      <p>第一次來不用怕，三步驟教你輕鬆點出神級美味</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <h3>1️⃣ 貼心全去骨，大口吃超爽</h3>
+        <p>所有鵝肉皆由師傅手工細心去骨，滑嫩多汁、完全不用擔心啃骨頭，上班族與致理學生午晚餐首選。</p>
+      </div>
+      <div class="feature-card">
+        <h3>2️⃣ 淋上靈魂鵝油，香氣撲鼻</h3>
+        <p>點主食（飯、麵、冬粉）必加店家自製黃金鵝油與油蔥酥，搭配清爽薑絲與特製沾醬，層次超豐富。</p>
+      </div>
+      <div class="feature-card">
+        <h3>3️⃣ 內行點餐攻略</h3>
+        <p><strong>1人吃：</strong>鵝肉飯/麵 + 下水湯。<br><strong>2人吃：</strong>單點一份無骨鵝肉盤 + 2碗鵝油飯 + 燙青菜 + 湯品。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 銅板價吃飽飽 -->
+  <section id="budget">
+    <div class="budget-banner">
+      <div class="section-title" style="margin-bottom: 12px;">
+        <h2>💰 銅板價吃飽飽專區</h2>
+        <p>月底救星！百元有找也能吃得超豐盛</p>
+      </div>
+      <div class="budget-grid">
+        <div class="budget-item">
+          <div>
+            <strong>鵝油拌飯（大）</strong>
+            <span>黃金鵝油＋酥香油蔥，白飯殺手</span>
+          </div>
+          <div class="price-tag">$35</div>
+        </div>
+        <div class="budget-item">
+          <div>
+            <strong>無骨鵝肉飯（小）</strong>
+            <span>去骨嫩鵝肉＋筍絲＋鵝油飯</span>
+          </div>
+          <div class="price-tag">$65</div>
+        </div>
+        <div class="budget-item">
+          <div>
+            <strong>鵝肉湯冬粉</strong>
+            <span>清爽高湯＋Q彈冬粉，暖胃必點</span>
+          </div>
+          <div class="price-tag">$70</div>
+        </div>
+        <div class="budget-item">
+          <div>
+            <strong>招牌切仔麵（乾/湯）</strong>
+            <span>淋上特調鵝油肉燥，銅板價滿足</span>
+          </div>
+          <div class="price-tag">$45</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 菜單與互動點餐系統 -->
+  <section id="menu">
+    <div class="section-title">
+      <h2>🍱 菜單與線上點餐系統</h2>
+      <p>點選品項加入右側購物車，填寫資訊即可送出訂單至雲端資料庫</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="filterMenu('all', this)">全部品項</button>
+      <button class="tab-btn" onclick="filterMenu('銅板主食', this)">銅板主食</button>
+      <button class="tab-btn" onclick="filterMenu('無骨鵝肉', this)">無骨鵝肉切盤</button>
+      <button class="tab-btn" onclick="filterMenu('小菜湯品', this)">小菜與湯品</button>
+    </div>
+
+    <div class="order-layout">
+      <!-- 菜單清單 -->
+      <div class="menu-grid" id="menu-container"></div>
+
+      <!-- 購物車 -->
+      <div class="cart-panel">
+        <h3>🛒 您的點餐單</h3>
+        <div class="cart-items" id="cart-items">
+          <p style="color: var(--muted); text-align:center; padding: 20px 0;">購物車目前是空的，快去挑選美食吧！</p>
+        </div>
+        <div class="cart-total">
+          <span>總計金額</span>
+          <span>NT$ <span id="cart-total-price">0</span></span>
+        </div>
+        <form class="order-form" onsubmit="submitOrder(event)">
+          <input type="text" id="customer-name" placeholder="取餐人姓名 / 暱稱" required maxlength="50" />
+          <select id="dining-type">
+            <option value="外帶">外帶自取</option>
+            <option value="內用">店內享用</option>
+          </select>
+          <input type="text" id="order-note" placeholder="備註（例如：不要薑絲、加辣、飯少）" />
+          <button type="submit" class="submit-order-btn">送出訂單</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Google 地圖導航 -->
+  <section id="location">
+    <div class="section-title">
+      <h2>📍 店家位置與 Google 地圖導航</h2>
+      <p>就在板橋致理科技大學後門對面，交通超方便</p>
+    </div>
+    <div class="map-card">
+      <div class="map-info">
+        <h3>無骨鵝肉（致理科大附近）</h3>
+        <p><strong>📍 地址：</strong>220 新北市板橋區公館里漢生西路103號</p>
+        <p><strong>🕒 營業時間：</strong>每日 11:00 – 20:30（建議以現場公告為準）</p>
+        <p><strong>🚶 交通：</strong>緊鄰致理科技大學後門對面。</p>
+        <a href="https://www.google.com/maps/search/?api=1&query=220新北市板橋區公館里漢生西路103號+無骨鵝肉" target="_blank" class="btn-primary" style="text-align:center; margin-top:8px;">
+          開啟 Google 地圖路線規劃
+        </a>
+      </div>
+      <iframe
+        class="map-iframe"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=220新北市板橋區漢生西路103號&t=&z=17&ie=UTF8&iwloc=&output=embed">
+      </iframe>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 無骨鵝肉・致理科大美食推薦網站（已串接 Firebase Firestore）</p>
+  </footer>
+
+  <div class="toast" id="toast">已加入購物車！</div>
+
+  <script type="module">
+    // 1. 引入 Firebase SDK (CDN)
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // 2. 您的 Firebase 設定
+    const firebaseConfig = {
+      apiKey: "AIzaSyD8m3FvlRSS2s2wZM43NJpLfeCo8276pGg",
+      authDomain: "project-1873066167049636623.firebaseapp.com",
+      projectId: "project-1873066167049636623",
+      storageBucket: "project-1873066167049636623.firebasestorage.app",
+      messagingSenderId: "857583114951",
+      appId: "1:857583114951:web:4ebcfb246f07784dab3ce2",
+      measurementId: "G-BQNQHBZGCN"
+    };
+
+    // 初始化 Firebase 與 Firestore
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // 菜單資料（可依真實品項與價格修改）
+    const menuData = [
+      { id: 1, name: "鵝油拌飯（大）", category: "銅板主食", price: 35, desc: "淋上香醇鵝油與酥脆油蔥酥，銅板價超滿足", badge: "銅板價" },
+      { id: 2, name: "無骨鵝肉飯（小）", category: "銅板主食", price: 65, desc: "去骨嫩鵝肉搭配爽口筍絲與鵝油白飯", badge: "學生必點" },
+      { id: 3, name: "無骨鵝肉飯（大）", category: "銅板主食", price: 85, desc: "份量升級，大口吃肉不吐骨超飽足", badge: "超飽足" },
+      { id: 4, name: "招牌切仔麵（乾）", category: "銅板主食", price: 45, desc: "拌入特製鵝油與韭菜豆芽，古早味首選", badge: "銅板價" },
+      { id: 5, name: "鵝肉湯冬粉", category: "銅板主食", price: 70, desc: "清甜鵝骨高湯搭配滑溜冬粉與無骨鵝肉", badge: "暖胃推薦" },
+      { id: 6, name: "無骨鵝肉切盤（小）", category: "無骨鵝肉", price: 150, desc: "適合 1-2 人分享，鮮嫩多汁附薑絲與沾醬", badge: "招牌" },
+      { id: 7, name: "無骨鵝肉切盤（大）", category: "無骨鵝肉", price: 280, desc: "適合 3-4 人聚餐，師傅現切全去骨", badge: "人氣" },
+      { id: 8, name: "下水湯", category: "小菜湯品", price: 40, desc: "脆口鵝腸、鵝肝搭配薑絲高湯，清爽不膩", badge: "銅板湯" },
+      { id: 9, name: "鵝油燙青菜", category: "小菜湯品", price: 40, desc: "每日新鮮時蔬淋上鵝油，香氣十足", badge: "必配" },
+      { id: 10, name: "桂竹筍", category: "小菜湯品", price: 50, desc: "鵝高湯慢火熬煮，爽脆又入味", badge: "小菜" }
+    ];
+
+    let cart = [];
+
+    // 渲染菜單
+    window.renderMenu = function(filter = "all") {
+      const container = document.getElementById("menu-container");
+      const items = filter === "all" ? menuData : menuData.filter(item => item.category === filter);
+
+      container.innerHTML = items.map(item => `
+        <div class="menu-card">
+          <div>
+            <span class="menu-tag">${item.badge}</span>
+            <h4>${item.name}</h4>
+            <p>${item.desc}</p>
+          </div>
+          <div class="menu-footer">
+            <span class="menu-price">$${item.price}</span>
+            <button class="add-btn" onclick="addToCart(${item.id})">+ 加入</button>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    // 切換分類
+    window.filterMenu = function(category, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      window.renderMenu(category);
+    };
+
+    // 加入購物車
+    window.addToCart = function(id) {
+      const product = menuData.find(item => item.id === id);
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`已將「${product.name}」加入點餐單！`);
+    };
+
+    // 調整數量
+    window.changeQty = function(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    };
+
+    // 更新購物車畫面
+    function updateCartUI() {
+      const container = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total-price");
+      const navCount = document.getElementById("nav-cart-count");
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      navCount.textContent = totalQty;
+      totalEl.textContent = totalPrice;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color: var(--muted); text-align:center; padding: 20px 0;">購物車目前是空的，快去挑選美食吧！</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong><br>
+            <span style="color: var(--muted);">$${item.price} x ${item.qty}</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // 送出訂單到 Firebase Firestore
+    window.submitOrder = async function(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("請先將至少一項餐點加入購物車喔！");
+        return;
+      }
+
+      const submitBtn = e.target.querySelector(".submit-order-btn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "訂單傳送中...";
+
+      const name = document.getElementById("customer-name").value.trim();
+      const type = document.getElementById("dining-type").value;
+      const note = document.getElementById("order-note").value.trim();
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const orderData = {
+        customerName: name,
+        diningType: type,
+        note: note,
+        items: cart.map(i => ({ name: i.name, price: i.price, qty: i.qty })),
+        totalPrice: totalPrice,
+        status: "待處理",
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        const docRef = await addDoc(collection(db, "orders"), orderData);
+        alert(`✅ 訂單已成功送出！\n\n訂單編號：${docRef.id.slice(0, 6).toUpperCase()}\n取餐人：${name}\n用餐方式：${type}\n總金額：NT$ ${totalPrice}`);
+        cart = [];
+        updateCartUI();
+        e.target.reset();
+      } catch (error) {
+        console.error("寫入訂單失敗：", error);
+        alert("❌ 訂單送出失敗，請檢查 Firebase 設定或網路連線。");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送出訂單";
+      }
+    };
+
+    // 提示訊息
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 1800);
+    }
+
+    // 初始化
+    window.renderMenu();
+  </script>
+</body>
+</html>
